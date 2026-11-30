@@ -14,3 +14,5 @@ transformers>=4.46
 scikit-learn>=1.4
 pandas>=2.2,<3    # pandas 3.x binaries were blocked by Windows Application Control on the dev machine
 numpy>=1.26
+matplotlib>=3.8   # poster only (code/make_poster.py). If Application Control blocks fontTools's compiled
+                  # modules, reinstall it as pure Python: pip install --force-reinstall --no-deps --no-binary fonttools fonttools
