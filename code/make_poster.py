@@ -344,7 +344,7 @@ def main():
     c.bullet(f"Is the codebook real? A second LLM with the written definitions agrees with the teacher on "
              f"materiality at κ = {rubric['fields']['materiality']['kappa']:.2f}; with label names only, "
              f"κ = {names['fields']['materiality']['kappa']:.2f}.")
-    c.bullet("Every result has a null arm: shuffle the labels and the effect must vanish. All did.")
+    c.bullet("Every accuracy and returns result has a null arm: shuffle the labels and the effect must vanish. All did.")
     c.heading("5  Fidelity")
     c.text("How often does the student give the teacher's answer, and does a cheap model do as well (Fig. 2)?")
     fig_fidelity(c, m3, m4b, sc)
@@ -378,8 +378,8 @@ def main():
     c = Column(fig, 3, top)
     c.heading("8  When to ask the teacher")
     fig_routing(c, m6c)
-    c.caption(f"Fig. 5. Send the least-confident headlines to the teacher. The cheapest "
-              f"{r5['escalated_share_test']:.0%} cost ${r5['teacher_usd_per_1000']:.2f} per 1,000 against "
+    c.caption(f"Fig. 5. Send the least-confident headlines to the teacher. Sending the least-confident "
+              f"{r5['escalated_share_test']:.0%} costs ${r5['teacher_usd_per_1000']:.2f} per 1,000 against "
               f"${rt:.2f} for the teacher alone; the student had all three fields right on only "
               f"{r5['escalated_student_all_three_right']:.0%} of them.")
     c.heading("9  What we got wrong")
