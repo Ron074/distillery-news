@@ -14,5 +14,8 @@ transformers>=4.46
 scikit-learn>=1.4
 pandas>=2.2,<3    # pandas 3.x binaries were blocked by Windows Application Control on the dev machine
 numpy>=1.26
+scipy>=1.11       # calibration (M6) and the downstream tests; also pulled in by scikit-learn
+anthropic>=1.8    # the teacher (M2, M4 live timing, demo --with-teacher); tested on 1.8.0
+pyarrow>=14       # reads the parquet price files in validate_teacher.py (WRDS steps only)
 matplotlib>=3.8   # poster only (code/make_poster.py). If Application Control blocks fontTools's compiled
                   # modules, reinstall it as pure Python: pip install --force-reinstall --no-deps --no-binary fonttools fonttools
