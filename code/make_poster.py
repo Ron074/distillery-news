@@ -59,8 +59,15 @@ def setup_fonts():
     })
 
 
+OVERFLOWS = []
+
+
 class Column:
     """Flows text and figures down one column, top to bottom, in inches from the top edge."""
+
+    def check(self, name):
+        if self.y > H - 0.3:
+            OVERFLOWS.append(f"{name} overflows by {self.y - (H - 0.3):.2f} in")
 
     def __init__(self, fig, idx, top):
         self.fig, self.x, self.y = fig, MARGIN + idx * (COLW + GUTTER), top
@@ -85,8 +92,9 @@ class Column:
         probe.remove()
         return lines
 
-    def text(self, text, size=BODY, color=INK, weight="normal", gap=0.18, indent=0.0, spacing=1.32):
-        lines = self._wrap(text, size, weight, COLW - indent)
+    def text(self, text, size=BODY, color=INK, weight="normal", gap=0.18, indent=0.0, spacing=1.32,
+             width=None):
+        lines = self._wrap(text, size, weight, (width or COLW) - indent)
         line_h = size * spacing / 72
         for i, line in enumerate(lines):
             self.fig.text((self.x + indent) / W, self._fy(self.y + (i + 0.8) * line_h), line,
@@ -152,7 +160,7 @@ def fig_pipeline(col, m2_n, m3, live, cpu):
 
 
 def fig_fidelity(col, m3, m4, sc):
-    ax = col.axes(6.4, pad_left=1.75, pad_bottom=1.0, pad_top=1.25)
+    ax = col.axes(6.1, pad_left=1.75, pad_bottom=1.0, pad_top=1.25)
     heads = ["category", "materiality", "direction"]
     for i, h in enumerate(heads):
         y = len(heads) - 1 - i
@@ -188,7 +196,7 @@ def fig_cost(col, live, cpu, m4b):
             ("student, laptop CPU", 0.0, cpu["cpu_ms_per_headline_single"], STUDENT),
             ("TF-IDF, laptop CPU", 0.0, m4b["ms_per_headline_single"], BASELINE)]
     top = col.y
-    total, ph = 3.6, 2.6
+    total, ph = 3.3, 2.4
     ax1 = col.fig.add_axes([(col.x + 3.35) / W, (H - top - total + 0.75) / H, 1.9 / W, ph / H])
     ax2 = col.fig.add_axes([(col.x + 5.75) / W, (H - top - total + 0.75) / H, 2.3 / W, ph / H])
     col.y += total
@@ -214,7 +222,7 @@ def fig_cost(col, live, cpu, m4b):
 
 
 def fig_returns(col, m6d):
-    ax = col.axes(5.0, pad_left=2.95, pad_bottom=0.95, pad_right=1.2)
+    ax = col.axes(4.4, pad_left=2.95, pad_bottom=0.95, pad_right=1.2)
     runs = m6d["runs"]
     order = [("teacher", "teacher", TEACHER), ("student", "student", STUDENT),
              ("student_gated", "student, high gated\non calibrated confidence", STUDENT),
@@ -332,6 +340,7 @@ def main():
     c.caption("Fig. 1. The pipeline. The teacher labels once; the student then reads every headline for "
               "free, and only the ones it is unsure of go back to the teacher.")
 
+    c.check("column 1")
     # ---- column 2: method, fidelity
     c = Column(fig, 1, top)
     c.heading("4  Method")
@@ -344,7 +353,7 @@ def main():
     c.bullet(f"Is the codebook real? A second LLM with the written definitions agrees with the teacher on "
              f"materiality at κ = {rubric['fields']['materiality']['kappa']:.2f}; with label names only, "
              f"κ = {names['fields']['materiality']['kappa']:.2f}.")
-    c.bullet("Every accuracy and returns result has a null arm: shuffle the labels and the effect must vanish. All did.")
+    c.bullet("Null arms: shuffled labels must erase every accuracy and returns effect. All did.")
     c.heading("5  Fidelity")
     c.text("How often does the student give the teacher's answer, and does a cheap model do as well (Fig. 2)?")
     fig_fidelity(c, m3, m4b, sc)
@@ -354,10 +363,11 @@ def main():
               f"and on high materiality (recall {hi_raw['recall']:.2f} vs "
               f"{hb['materiality']['high_at_matched_precision']['baseline_recall']:.2f} at equal precision).")
 
+    c.check("column 2")
     # ---- column 3: cost, returns
     c = Column(fig, 2, top)
     c.heading("6  Cost and speed")
-    c.text("Each arm timed on one headline at a time; the teacher priced from 200 live calls (Fig. 3).")
+    c.text("Timed one headline at a time; teacher priced from 200 live calls (Fig. 3).")
     fig_cost(c, live, cpu, m4b)
     c.caption(f"Fig. 3. One headline at a time. The student answers {speedup:.0f}× faster than the "
               f"teacher's API, on a laptop with no GPU, at no cost per call. Its labels cost "
@@ -373,7 +383,20 @@ def main():
               f"{m5['runs']['teacher']['n_by_tier']['high']}. Gating high on calibrated confidence, with the bar "
               f"fixed on 2018 before any return was read, lifts it to "
               f"{m6d['share_of_teacher_effect']['student_gated']:.0%}; suggestive, as the intervals overlap.")
+    # Live demo note: added once code/demo.py was built and tested (Nov 30).
+    c.y += 0.2
+    box_top = c.y
+    c.y += 0.25
+    pad = 0.3
+    c.text("Live demo at this poster", size=BODY + 2, weight="bold", color=STUDENT, gap=0.08,
+           indent=pad, width=COLW - pad)
+    c.text(f"Type a headline: answered here in about {round(cpu['cpu_ms_per_headline_single'], -1):.0f} ms, "
+           "with the ones it would hand to the teacher flagged.", size=BODY - 2, indent=pad, width=COLW - pad)
+    fig.add_artist(FancyBboxPatch(((c.x) / W, 1 - (c.y + 0.1) / H), COLW / W, (c.y + 0.1 - box_top) / H,
+                                  boxstyle="round,pad=0,rounding_size=0.01", fc="#eaf2fc", ec=STUDENT, lw=3,
+                                  transform=fig.transFigure, zorder=-1))
 
+    c.check("column 3")
     # ---- column 4: routing, iteration, conclusion, refs
     c = Column(fig, 3, top)
     c.heading("8  When to ask the teacher")
@@ -399,8 +422,9 @@ def main():
                 "G. Hinton, O. Vinyals, J. Dean, Distilling the knowledge in a neural network, arXiv:1503.02531, 2015.",
                 "Code and results: github.com/Ron074/distillery-news"):
         c.text(ref, size=REF, color=INK2, gap=0.04, spacing=1.2)
-    if c.y > H - 0.3:
-        print(f"WARNING: column 4 overflows by {c.y - (H - 0.3):.2f} in")
+    c.check("column 4")
+    for msg in OVERFLOWS:
+        print("WARNING:", msg)
 
     OUT.mkdir(exist_ok=True)
     fig.savefig(OUT / "poster.pdf", facecolor=SURFACE)

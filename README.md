@@ -17,6 +17,22 @@ matches the teacher.
 > **Research question:** *Can a small, fine-tuned model match a large zero-shot LLM at reading and evaluating
 > financial news — on accuracy, cost, and a real-world downstream check?*
 
+## Live Demo
+A local web page: type a headline and the distilled student returns category, materiality and direction,
+each with its calibrated confidence, in under a tenth of a second on a laptop CPU, at no cost per call. It
+also says whether confidence routing would hand the headline to the teacher. The examples include two real
+held-out headlines the student is unsure of, and an "ignore previous instructions" headline. Optionally,
+an "Ask the teacher" button shows the LLM's own answer beside it, with its latency and its cost.
+
+```bash
+python code/demo.py --checkpoint <path to the trained student>   # then open http://127.0.0.1:8765
+python code/demo.py --checkpoint <path> --with-teacher            # adds billed teacher calls (~$0.002 each)
+```
+
+It needs a trained checkpoint, which is not in this repository (about 440 MB). Produce one with
+`code/m3_colab.ipynb` (free Colab T4, a few minutes) or `code/train_student.py --save-dir <dir>`. The demo
+serves on `127.0.0.1` only. The teacher button needs an Anthropic API key in an external `.env`.
+
 ## Why it's interesting
 - **Real deep learning** — fine-tuning a transformer (the course's core), not just calling an API.
 - **A free, offline classifier** — once distilled, the student runs with no API key and no per-call cost.

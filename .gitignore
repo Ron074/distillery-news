@@ -38,3 +38,6 @@ venv/
 Thumbs.db
 
 # NOTE: results/*.txt, poster/*.pdf, report/*.pdf are deliverables and ARE tracked.
+
+# --- local tool config (holds machine paths) ---
+.claude/launch.json
