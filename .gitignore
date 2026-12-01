@@ -11,8 +11,13 @@
 data/raw/
 data/wrds/
 data/samples/
-data/labels/
+data/labels/*
 data/gold/
+
+# The two teacher-label files ARE published: uid + labels only, no headline text. They make the
+# student trainable without re-paying the teacher, and the 90.8% self-consistency checkable.
+!data/labels/teacher_full.jsonl
+!data/labels/teacher_consist_public.jsonl
 
 # --- model artifacts / checkpoints (large) ---
 *.pt
