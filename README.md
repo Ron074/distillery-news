@@ -48,7 +48,7 @@ text barely helps. We reproduce both. The reproduction is the anchor, and the di
 ## 4. GitHub Contents
 ```
 code/      the pipeline, one script per step (index: code/README.md); m3_colab.ipynb trains on a free GPU
-data/      how to obtain each dataset (data/README.md); raw data, samples and labels are git-ignored
+data/      the teacher's labels (data/labels/), and how to obtain each dataset (data/README.md)
 results/   every reported number as JSON, a Markdown summary per milestone, and a provenance note
 poster/    poster.pdf (36 x 24 in) and the script-generated preview above
 report/    the 2-page report (in progress), the annotator quiz, and real headline cases behind the extension
@@ -103,7 +103,7 @@ an external `.env` named by `$DISTILLERY_ENV`, falling back to a git-ignored `.e
 | step | needs | measured time | cost |
 |---|---|---|---|
 | 1. Reproduce FinBERT | CPU or GPU | about 72 min per fine-tune on a 4-thread CPU | $0 |
-| 2. Teacher labels | Anthropic API key | Batch API, asynchronous | about $50 at the measured $1.135 per 1,000 |
+| 2. Teacher labels | the sample (FNSPID download); an Anthropic API key only to relabel | minutes to sample; Batch API is asynchronous | $0 with the published labels; about $50 to relabel at the measured $1.135 per 1,000 |
 | 3. Train the student | **a CUDA GPU** (free Colab T4 is enough) | 11 min on a T4 (648 s) | $0 |
 | 4. to 6. Evaluate | CPU; steps marked WRDS need CRSP access | about 10 min to score the 8,591 test headlines (70 ms each, batched) | $0, except the optional live teacher timing ($0.47 for 200 calls) |
 
@@ -117,7 +117,11 @@ python code/m1_reproduce.py --arm finetune --model yiyanghkust/finbert-pretrain
 python code/m1_summary.py                                           # -> results/m1_summary.md
 ```
 
-**2. Sample the corpus and label it with the teacher.** `estimate` is free and counts tokens only.
+**2. Sample the corpus and label it with the teacher.** The teacher's labels are published in
+[`data/labels/`](data/labels/): `teacher_full.jsonl` (43,296 headlines plus 500 repeats) and
+`teacher_consist_public.jsonl` (the 500-headline self-consistency probe). They hold IDs and labels
+only, so you still build the sample (the first two commands), but you need not pay to relabel.
+To relabel anyway, `estimate` is free and counts tokens only.
 `submit` skips headlines already labelled, so an interrupted run resumes rather than re-paying.
 ```bash
 python code/fnspid.py --n 50000 --seed 42                               # downloads FNSPID (~5.7 GB) once
@@ -129,8 +133,8 @@ python code/m2_summary.py --sample data/samples/<clean>.csv
 python code/validate_teacher.py earnings --tag full --sample data/samples/<clean>.csv --wrds-dir <path>   # WRDS
 ```
 
-**3. Train the student.** Open `code/m3_colab.ipynb` in Colab with a T4 runtime. It clones this repository,
-takes the label and sample files as uploads, trains, and downloads the checkpoint and per-headline
+**3. Train the student.** Open `code/m3_colab.ipynb` in Colab with a T4 runtime. It clones this repository
+(labels included), takes the sample file as an upload, trains, and downloads the checkpoint and per-headline
 predictions. The command it runs works on any CUDA machine:
 ```bash
 cd code && python train_student.py --labels full --sample ../data/samples/<clean>.csv \
