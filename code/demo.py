@@ -175,9 +175,11 @@ async function run(){
 async function ask(){
   const text=$('h').value.trim(), t=$('t');
   if(!text){return}
-  $('ask').disabled=true;t.replaceChildren(el('h2',null,'Teacher · claude-opus-5'),el('div','meta','Asking…'));
+  const waiting=el('div','meta','Asking…');
+  $('ask').disabled=true;t.replaceChildren(el('h2',null,'Teacher · claude-opus-5'),waiting);
   try{
     const r=await post('/teacher',{text});
+    waiting.remove();
     if(r.label){for(const h of ['category','materiality','direction']){
       const row=el('div','f');row.append(el('span','k',h),el('span','lab',r.label[h]??'?'));
       if(last&&last.text===text){const same=last.r.fields[h].label===r.label[h];row.append(el('span'),el('span',same?'meta agree':'meta differ',same?'same as the student':'student said '+last.r.fields[h].label))}
@@ -185,7 +187,7 @@ async function ask(){
     else t.append(el('div','warn','Teacher reply was not valid JSON ('+r.stop_reason+').'));
     t.append(el('div','meta',(r.ms/1000).toFixed(1)+' s over the network · $'+r.cost.toFixed(4)+' for this call'));
     $('spent').textContent='Teacher spend this session: $'+r.spent.toFixed(4);
-  }catch(e){t.append(el('div','warn','Error: '+e.message))}
+  }catch(e){waiting.remove();t.append(el('div','warn','Error: '+e.message))}
   $('ask').disabled=false}
 $('go').onclick=run;$('ask').onclick=ask;
 $('h').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run()}});
