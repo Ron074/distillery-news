@@ -142,7 +142,8 @@ cd code && python train_student.py --labels full --sample ../data/samples/<clean
     --save-dir ../checkpoints/student_3head --save-predictions ../results/preds_3head.csv --tag 3head
 ```
 Ablations reuse it with `--limit N` (learning curve), `--encoder distilbert-base-uncased`,
-`--no-direction`, and `--shuffle-labels` (the null test).
+`--no-direction`, `--shuffle-labels` (the null test) and `--seed N` (seed variance: the notebook's
+seed cell, then `python code/m3_seeds.py`).
 
 **4. Cost and baselines (CPU)**
 ```bash
@@ -162,6 +163,7 @@ python code/m5_downstream.py --sample <clean>.csv --wrds-dir <path>
 python code/m6_logits.py --checkpoint <ckpt> --sample <clean>.csv
 python code/m6_calibrate.py
 python code/m6_downstream.py --sample <clean>.csv --wrds-dir <path>    # WRDS
+python code/m6_bootstrap.py --sample <clean>.csv --wrds-dir <path>     # WRDS; paired CI for the gating gain
 python code/m6_summary.py
 python code/make_poster.py                                              # rebuilds poster/ from results/
 ```

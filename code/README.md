@@ -23,6 +23,7 @@ a git-ignored `.env` in the repository. Licensed price data is read from `--wrds
 | M3 | `train_student.py` | the FinBERT student: one encoder, three heads; flags for the ablations and the null test |
 | M3 | `m3_colab.ipynb` | runs `train_student.py` on a free Colab T4 and brings back the checkpoint |
 | M3 | `m3_summary.py` | builds `results/m3_summary.md` |
+| M3 | `m3_seeds.py` | seed variance: summarises the seed 43–45 runs from the notebook beside seed 42 |
 | M4 | `student_check.py` | verifies a checkpoint, re-scores it on CPU, times it, saves probabilities |
 | M4 | `m4_baseline.py` | TF-IDF + logistic regression on the same split, with a clustered bootstrap |
 | M4 | `m4_teacher_live.py` | times and prices the teacher's real-time API (`--dry-run` is free; `--budget` caps spend) |
@@ -31,6 +32,7 @@ a git-ignored `.env` in the repository. Licensed price data is read from `--wrds
 | M6 | `m6_logits.py` | saves validation and test logits from a checkpoint |
 | M6 | `m6_calibrate.py` | temperature and class-bias calibration, and confidence routing |
 | M6 | `m6_downstream.py` | the pre-registered calibrated `high` rule, tested on returns (WRDS) |
+| M6 | `m6_bootstrap.py` | ticker-clustered paired bootstrap of the gated vs plain student returns effect (WRDS) |
 | M6 | `m6_summary.py` | builds `results/m6_summary.md` |
 | M7 | `make_poster.py` | draws `poster/poster.pdf` from the files in `results/` |
 | M7 | `demo.py` | the local live demo (`--checkpoint`, optional `--with-teacher`) |
