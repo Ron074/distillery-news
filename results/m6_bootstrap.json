@@ -1,0 +1,60 @@
+{
+  "milestone": "M6 gated high, paired bootstrap",
+  "measure": "|abnormal return| %, high vs low",
+  "resampling": "tickers with replacement (all headlines of each), all arms refitted per resample",
+  "interval": "percentile, 95%",
+  "n_boot": 2000,
+  "seed": 42,
+  "n_joined": 7694,
+  "n_tickers": 2715,
+  "full_sample_high_coef": {
+    "teacher": 5.5597,
+    "student": 2.6302,
+    "gated": 4.0857,
+    "gated_shuffled": 0.4528
+  },
+  "gated_minus_student_pp": {
+    "estimate": 1.4555,
+    "ci95": [
+      0.093,
+      2.8897
+    ],
+    "boot_se": 0.7189,
+    "share_of_resamples_above_zero": 0.985
+  },
+  "teacher_minus_gated_pp": {
+    "estimate": 1.4739,
+    "ci95": [
+      0.1838,
+      2.8998
+    ],
+    "boot_se": 0.683,
+    "share_of_resamples_above_zero": 0.992
+  },
+  "share_of_teacher_effect": {
+    "student": {
+      "estimate": 0.4731,
+      "ci95": [
+        0.3904,
+        0.5769
+      ],
+      "boot_se": 0.0463
+    },
+    "gated": {
+      "estimate": 0.7349,
+      "ci95": [
+        0.491,
+        0.9643
+      ],
+      "boot_se": 0.1207
+    },
+    "gated_shuffled_null": {
+      "estimate": 0.0814,
+      "ci95": [
+        -0.122,
+        0.4309
+      ],
+      "boot_se": 0.1455
+    }
+  }
+}

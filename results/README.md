@@ -14,8 +14,9 @@ JSON from the run and a `*_summary.md` generated from it by a script in `code/`:
 - **M4**: `m4_baseline.json`, `m4_teacher_live.json`, `m4_summary.md`. The TF-IDF baseline on the
   same split, and the cost-and-speed table.
 - **M5**: `m5_downstream.json`, `m5_summary.md`. Do the student's labels predict real moves?
-- **M6**: `m6_calibration.json`, `m6_downstream.json`, `m6_summary.md`. Calibration, confidence
-  routing, and whether a calibrated `high` recovers the effect on returns.
+- **M6**: `m6_calibration.json`, `m6_downstream.json`, `m6_bootstrap.json`, `m6_summary.md`.
+  Calibration, confidence routing, whether a calibrated `high` recovers the effect on returns, and
+  a paired bootstrap of that gain.
 - **Gold set**: `gold_*.json`. Teacher against a second annotator: human, untrained, and two
   cross-model arms.
 - `preds_*.csv`: per-headline predictions (the probability file included). Git-ignored like every
@@ -23,8 +24,8 @@ JSON from the run and a `*_summary.md` generated from it by a script in `code/`:
 
 ## Provenance of the price-validated files
 
-`m2_earnings_check.json`, `m2_materiality_check.json`, `m5_downstream.json` and `m6_downstream.json`
-are the only files
+`m2_earnings_check.json`, `m2_materiality_check.json`, `m5_downstream.json`, `m6_downstream.json`
+and `m6_bootstrap.json` are the only files
 here computed from **academically licensed reference data** (CRSP daily returns and Compustat
 announcement dates, obtained through the author's institutional WRDS subscription).
 

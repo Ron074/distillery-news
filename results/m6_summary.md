@@ -59,10 +59,20 @@ M5 found the student's `high` carries part of the teacher's effect on same-day a
 | student, high gated on calibrated P(high) | 172 | +4.09 | 0.978 | 4.18 | 73% |
 | gated labels shuffled (null arm) | 172 | +0.45 | 0.775 | 0.58 | 8% |
 
-**Suggestive, not established.** The point estimate rises from 47% to 73% of the teacher's effect, and the shuffled arm collapses (t = 0.58). But the gated estimate's 95% interval, about +2.2 to +6.0 pp, includes the ungated student's +2.63, so the improvement is not shown to exceed noise. A paired bootstrap over the same rows would test it.
+**A real gain, small at its lower end.** The point estimate rises from 47% to 73% of the teacher's effect, and the shuffled arm collapses (t = 0.58). The gated estimate's own 95% interval, about +2.2 to +6.0 pp, includes the ungated student's +2.63. But two intervals computed separately are the wrong test when both estimates use the same headlines and prices, because their errors move together. A paired bootstrap (`m6_bootstrap.py`) resampled whole tickers 2,000 times and refitted every arm on each resample:
+
+| quantity | estimate | 95% interval | resamples above zero |
+|---|---|---|---|
+| gated minus plain student, pp | +1.46 | +0.09 to +2.89 | 98.5% |
+| teacher minus gated student, pp | +1.47 | +0.18 to +2.90 | 99.2% |
+| plain student's share of the teacher's effect | 47% | 39% to 58% | |
+| gated student's share | 73% | 49% to 96% | |
+| shuffled gated labels' share (null) | 8% | -12% to 43% | |
+
+Gating improves on the plain student: the paired interval excludes zero. Its lower end, +0.09 pp, is close to zero: the gain is very likely positive (98.5% of resamples) but its size is uncertain. The teacher still beats the gated student by a similar margin, so gating closes part of the gap, not all of it. The null interval covers zero, as it must.
 
 **The gated student flags fewer headlines than the teacher here** (172 against 224). The bar matched the teacher's 2018 rate, and 2019-2020 differs. Part of the gain may be extra selectivity; re-matching the rate on these rows would mean tuning on the test set, which the design rules out. Headlines demoted from `high` mostly become `medium`, which now carries its own effect (+0.98 pp, t = 6.25).
 
 A same-day association, not causation; see M5 for why that caveat cuts against the result rather than for it.
 
-Sources: `m6_calibration.json`, `m6_downstream.json`. Regenerate with `python code/m6_summary.py`.
+Sources: `m6_calibration.json`, `m6_downstream.json`, `m6_bootstrap.json`. Regenerate with `python code/m6_summary.py`.

@@ -132,15 +132,49 @@ def main() -> None:
         g, s, t = runs["student_gated"], runs["student"], runs["teacher"]
         gh = g["terms"]["high"]
         lo, hi = gh["coef"] - 1.96 * gh["se"], gh["coef"] + 1.96 * gh["se"]
+        bpath = rd / "m6_bootstrap.json"
+        separate = (f"The point estimate rises from {share['student']:.0%} to "
+                    f"{share['student_gated']:.0%} of the teacher's effect, and the shuffled arm collapses "
+                    f"(t = {runs['student_gated_shuffled']['terms']['high']['t']:.2f}). The gated estimate's "
+                    f"own 95% interval, about {lo:+.1f} to {hi:+.1f} pp, includes the ungated student's "
+                    f"{s['terms']['high']['coef']:+.2f}.")
+        if bpath.exists():
+            b = json.loads(bpath.read_text(encoding="utf-8"))
+            gm, tg, bs = b["gated_minus_student_pp"], b["teacher_minus_gated_pp"], b["share_of_teacher_effect"]
+            lines += [
+                "",
+                f"**A real gain, small at its lower end.** {separate} But two intervals computed separately "
+                "are the wrong test when both estimates use the same headlines and prices, because their "
+                "errors move together. A paired bootstrap (`m6_bootstrap.py`) resampled whole tickers "
+                f"{b['n_boot']:,} times and refitted every arm on each resample:",
+                "",
+                "| quantity | estimate | 95% interval | resamples above zero |",
+                "|---|---|---|---|",
+                f"| gated minus plain student, pp | {gm['estimate']:+.2f} | {gm['ci95'][0]:+.2f} to "
+                f"{gm['ci95'][1]:+.2f} | {gm['share_of_resamples_above_zero']:.1%} |",
+                f"| teacher minus gated student, pp | {tg['estimate']:+.2f} | {tg['ci95'][0]:+.2f} to "
+                f"{tg['ci95'][1]:+.2f} | {tg['share_of_resamples_above_zero']:.1%} |",
+                f"| plain student's share of the teacher's effect | {bs['student']['estimate']:.0%} | "
+                f"{bs['student']['ci95'][0]:.0%} to {bs['student']['ci95'][1]:.0%} | |",
+                f"| gated student's share | {bs['gated']['estimate']:.0%} | {bs['gated']['ci95'][0]:.0%} to "
+                f"{bs['gated']['ci95'][1]:.0%} | |",
+                f"| shuffled gated labels' share (null) | {bs['gated_shuffled_null']['estimate']:.0%} | "
+                f"{bs['gated_shuffled_null']['ci95'][0]:.0%} to {bs['gated_shuffled_null']['ci95'][1]:.0%} | |",
+                "",
+                "Gating improves on the plain student: the paired interval excludes zero. Its lower end, "
+                f"{gm['ci95'][0]:+.2f} pp, is close to zero: the gain is very likely positive "
+                f"({gm['share_of_resamples_above_zero']:.1%} of resamples) but its size is uncertain. The teacher still beats the gated student by a similar margin, so gating "
+                "closes part of the gap, not all of it. The null interval covers zero, as it must.",
+                "",
+            ]
+        else:
+            lines += [
+                "",
+                f"**Suggestive, not established.** {separate} So the improvement is not shown to exceed "
+                "noise. A paired bootstrap over the same rows would test it.",
+                "",
+            ]
         lines += [
-            "",
-            f"**Suggestive, not established.** The point estimate rises from {share['student']:.0%} to "
-            f"{share['student_gated']:.0%} of the teacher's effect, and the shuffled arm collapses "
-            f"(t = {runs['student_gated_shuffled']['terms']['high']['t']:.2f}). But the gated estimate's 95% "
-            f"interval, about {lo:+.1f} to {hi:+.1f} pp, includes the ungated student's "
-            f"{s['terms']['high']['coef']:+.2f}, so the improvement is not shown to exceed noise. A paired "
-            "bootstrap over the same rows would test it.",
-            "",
             f"**The gated student flags fewer headlines than the teacher here** ({g['n_by_tier']['high']:,} "
             f"against {t['n_by_tier']['high']:,}). The bar matched the teacher's 2018 rate, and 2019-2020 "
             "differs. Part of the gain may be extra selectivity; re-matching the rate on these rows would "
@@ -162,6 +196,7 @@ def main() -> None:
             "",
         ]
     lines += ["Sources: `m6_calibration.json`" + (", `m6_downstream.json`" if dpath.exists() else "")
+              + (", `m6_bootstrap.json`" if (rd / "m6_bootstrap.json").exists() else "")
               + ". Regenerate with `python code/m6_summary.py`."]
     (rd / "m6_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {rd / 'm6_summary.md'}")

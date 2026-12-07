@@ -197,7 +197,7 @@ Araci's finding that domain pre-training barely helps also reproduces: our gap i
 | against TF-IDF + LR | +1.6 points on category, a tie on materiality, +4.5 on direction; best baseline `high` recall 0.579 at the same precision |
 | cost and speed | **85 ms and $0** per headline on a laptop CPU (2.3 ms batched on a T4), against a median 1.9 s and $2.30 per 1,000 for the teacher's real-time API ($1.135 through the Batch API) |
 | real returns | a headline the student calls `high` moves **+2.63 pp** more than `low` (t = 6.36, clustered by ticker); the teacher's own labels give +5.56 pp; shuffled labels give +0.53 pp (t = 1.23) |
-| calibration and routing | temperature scaling cuts calibration error on every head; a calibrated `high` rule chosen in advance recovers +4.09 pp (t = 4.18), about 73% of the teacher's effect |
+| calibration and routing | temperature scaling cuts calibration error on every head; a calibrated `high` rule chosen in advance recovers +4.09 pp (t = 4.18), about 73% of the teacher's effect; a paired ticker bootstrap puts the gain over the plain student at +1.46 pp (95% interval +0.09 to +2.89), so it is real but its size is uncertain |
 
 Full tables: [`m1`](results/m1_summary.md) · [`m2`](results/m2_summary.md) · [`m3`](results/m3_summary.md) ·
 [`m4`](results/m4_summary.md) · [`m5`](results/m5_summary.md) · [`m6`](results/m6_summary.md).
@@ -211,8 +211,8 @@ Full tables: [`m1`](results/m1_summary.md) · [`m2`](results/m2_summary.md) · [
   would otherwise go to the teacher's real-time API.
 - **Agreement is not the whole story.** A cheap baseline nearly matches the student on category. The
   student earns its keep on direction and the rare `high` tier, and on real price moves. It keeps about
-  half of the teacher's effect as trained, and about three quarters after calibration (suggestive: the
-  interval is wide).
+  half of the teacher's effect as trained, and about three quarters after calibration. A paired
+  bootstrap says that gain is real, but it could be small (interval 49% to 96% of the teacher's).
 - **Lessons:** measure the reference point on a random draw, not the head of a sorted file. Pick the
   operating point on purpose, because class weighting and calibration trade `high` recall for accuracy.
   Run a null arm before believing a number.
