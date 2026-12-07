@@ -192,6 +192,7 @@ Araci's finding that domain pre-training barely helps also reproduces: our gap i
 |---|---|
 | agreement with the teacher | category **0.861**, materiality 0.872, direction 0.850 (teacher repeats its own category 96.2%) |
 | null test, shuffled training labels | category collapses to 0.116, near chance for 10 classes |
+| seed variance, 4 seeds | accuracy moves by under 1.5 points (category mean 0.858, sd 0.004); `high` recall ranges 0.72 to 0.79, and the reported 0.79 is the best of the four ([table](results/m3_seed_variance.md)) |
 | rare `high` materiality | recall **0.791**, precision 0.329 |
 | against TF-IDF + LR | +1.6 points on category, a tie on materiality, +4.5 on direction; best baseline `high` recall 0.579 at the same precision |
 | cost and speed | **85 ms and $0** per headline on a laptop CPU (2.3 ms batched on a T4), against a median 1.9 s and $2.30 per 1,000 for the teacher's real-time API ($1.135 through the Batch API) |

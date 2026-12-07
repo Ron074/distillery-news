@@ -1,0 +1,188 @@
+{
+  "milestone": "M3",
+  "encoder": "yiyanghkust/finbert-pretrain",
+  "heads": [
+    "category",
+    "materiality",
+    "direction"
+  ],
+  "null_test": false,
+  "labels_tag": "full",
+  "seed": 44,
+  "epochs": 3,
+  "best_epoch": 3,
+  "best_val_mean_macro_f1": 0.7739388565677051,
+  "n_train": 26976,
+  "n_val": 5953,
+  "n_test": 8591,
+  "near_duplicates_dropped": 1776,
+  "split": {
+    "train_before": 2018,
+    "val_year": 2018,
+    "test_from": 2019
+  },
+  "train_seconds": 660.377978553,
+  "infer_seconds": 20.346702511999865,
+  "ms_per_headline": 2.368374172040492,
+  "device": "cuda",
+  "test": {
+    "category": {
+      "accuracy": 0.8528692818065418,
+      "macro_f1": 0.8195235277187486,
+      "per_class": {
+        "merger": {
+          "precision": 0.6643109540636042,
+          "recall": 0.9170731707317074,
+          "f1-score": 0.7704918032786885,
+          "support": 205.0
+        },
+        "dilution": {
+          "precision": 0.7865168539325843,
+          "recall": 0.9090909090909091,
+          "f1-score": 0.8433734939759037,
+          "support": 77.0
+        },
+        "clinical": {
+          "precision": 0.8125,
+          "recall": 0.859504132231405,
+          "f1-score": 0.8353413654618473,
+          "support": 121.0
+        },
+        "earnings": {
+          "precision": 0.9005805515239478,
+          "recall": 0.9575617283950617,
+          "f1-score": 0.9281974569932685,
+          "support": 1296.0
+        },
+        "contract": {
+          "precision": 0.672566371681416,
+          "recall": 0.8306010928961749,
+          "f1-score": 0.7432762836185819,
+          "support": 183.0
+        },
+        "guidance": {
+          "precision": 0.7197696737044146,
+          "recall": 0.9236453201970444,
+          "f1-score": 0.8090614886731392,
+          "support": 406.0
+        },
+        "legal": {
+          "precision": 0.7458333333333333,
+          "recall": 0.8403755868544601,
+          "f1-score": 0.7902869757174393,
+          "support": 213.0
+        },
+        "insider": {
+          "precision": 0.6698240866035182,
+          "recall": 0.9304511278195489,
+          "f1-score": 0.7789142407553108,
+          "support": 532.0
+        },
+        "analyst": {
+          "precision": 0.8194864048338368,
+          "recall": 0.8384853168469861,
+          "f1-score": 0.8288770053475936,
+          "support": 1294.0
+        },
+        "other": {
+          "precision": 0.9385749385749386,
+          "recall": 0.8062851782363978,
+          "f1-score": 0.8674151633657121,
+          "support": 4264.0
+        },
+        "accuracy": 0.8528692818065418,
+        "macro avg": {
+          "precision": 0.7729963168251595,
+          "recall": 0.8813073563299694,
+          "f1-score": 0.8195235277187486,
+          "support": 8591.0
+        },
+        "weighted avg": {
+          "precision": 0.8677947190855745,
+          "recall": 0.8528692818065418,
+          "f1-score": 0.8550049954506754,
+          "support": 8591.0
+        }
+      }
+    },
+    "materiality": {
+      "accuracy": 0.8671865906180887,
+      "macro_f1": 0.7167403346113241,
+      "per_class": {
+        "low": {
+          "precision": 0.970159492368376,
+          "recall": 0.9012267006531782,
+          "f1-score": 0.9344235216385861,
+          "support": 6277.0
+        },
+        "medium": {
+          "precision": 0.7247418051189941,
+          "recall": 0.7763347763347763,
+          "f1-score": 0.7496516488620529,
+          "support": 2079.0
+        },
+        "high": {
+          "precision": 0.33583489681050654,
+          "recall": 0.7617021276595745,
+          "f1-score": 0.4661458333333333,
+          "support": 235.0
+        },
+        "accuracy": 0.8671865906180887,
+        "macro avg": {
+          "precision": 0.6769120647659589,
+          "recall": 0.813087868215843,
+          "f1-score": 0.7167403346113241,
+          "support": 8591.0
+        },
+        "weighted avg": {
+          "precision": 0.8934175936665294,
+          "recall": 0.8671865906180887,
+          "f1-score": 0.8768998363569952,
+          "support": 8591.0
+        }
+      }
+    },
+    "direction": {
+      "accuracy": 0.8476312419974392,
+      "macro_f1": 0.8158102279730058,
+      "per_class": {
+        "bull": {
+          "precision": 0.7417218543046358,
+          "recall": 0.897025171624714,
+          "f1-score": 0.8120145002589332,
+          "support": 1748.0
+        },
+        "bear": {
+          "precision": 0.6589095744680851,
+          "recall": 0.8731277533039647,
+          "f1-score": 0.751042061386889,
+          "support": 1135.0
+        },
+        "neutral": {
+          "precision": 0.9497285340840539,
+          "recall": 0.8274351786965662,
+          "f1-score": 0.8843741222731953,
+          "support": 5708.0
+        },
+        "accuracy": 0.8476312419974392,
+        "macro avg": {
+          "precision": 0.7834533209522583,
+          "recall": 0.8658627012084149,
+          "f1-score": 0.8158102279730058,
+          "support": 8591.0
+        },
+        "weighted avg": {
+          "precision": 0.8689841276798463,
+          "recall": 0.8476312419974392,
+          "f1-score": 0.8520360349274977,
+          "support": 8591.0
+        }
+      }
+    }
+  },
+  "predictions_file": null,
+  "predictions_have_probabilities": false,
+  "teacher_self_consistency_note": "teacher agrees with itself 90.8% on all three fields, measured over 500 randomly drawn headlines; the reference point for fidelity (not a hard ceiling)",
+  "timestamp": "2026-12-06T23:59:23+00:00",
+  "platform": "Linux x86_64 python 3.13.16"
+}

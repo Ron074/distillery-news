@@ -9,7 +9,8 @@ JSON from the run and a `*_summary.md` generated from it by a script in `code/`:
   and their external checks.
 - **M3**: `m3_*.json`, `m3_summary.md` (fidelity, learning curve, ablations, null test), plus
   `m3_checkpoint_check.json` / `m3_checkpoint_summary.md` (the saved weights verified and re-measured
-  on a laptop CPU).
+  on a laptop CPU), and `m3_3head_seed4{3,4,5}.json` / `m3_seed_variance.md` (the same config
+  retrained with three more seeds).
 - **M4**: `m4_baseline.json`, `m4_teacher_live.json`, `m4_summary.md`. The TF-IDF baseline on the
   same split, and the cost-and-speed table.
 - **M5**: `m5_downstream.json`, `m5_summary.md`. Do the student's labels predict real moves?
