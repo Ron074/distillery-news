@@ -219,6 +219,8 @@ Full tables: [`m1`](results/m1_summary.md) · [`m2`](results/m2_summary.md) · [
 
 ## 9. References
 - D. Araci. *FinBERT: Financial Sentiment Analysis with Pre-trained Language Models.* arXiv:1908.10063, 2019.
+- J. Devlin, M.-W. Chang, K. Lee, K. Toutanova. *BERT: Pre-training of Deep Bidirectional Transformers
+  for Language Understanding.* NAACL, 2019. arXiv:1810.04805.
 - Y. Yang, M. C. S. Uy, A. Huang. *FinBERT: A Pretrained Language Model for Financial Communications.*
   arXiv:2006.08097, 2020.
 - A. Huang, H. Wang, Y. Yang. *FinBERT: A Large Language Model for Extracting Information from Financial
